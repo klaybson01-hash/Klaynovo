@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brownie Niterói</title>
+
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; background:#f6bf6b; margin:0; padding:20px;}
+    h1 { color:#ce2828; }
+    .product { margin-bottom:5px; background:white; padding:12px; border-radius:10px; border:1px solid #ddd;}
+    .cart { margin-top:30px; background:white; padding:16px; border-radius:10px; border:1px solid #ddd;}
+    .cart ul { list-style:none; padding:0; }
+    button { background:#0e8f57; color:white; border:0; padding:10px 14px; border-radius:8px; cursor:pointer;}
+    button:hover { opacity:0.8; }
+  </style>
+</head>
+<body>
+
+
+
+<h1>Produtos</h1>
+
+<!-- 10 PRODUTOS -->
+<div class="product">
+  <h3>Chocolate Branco</h3> <img src="0123.png" height="120px width 120px">
+
+  <p>Preço: R$ 7,00</p>
+  <button onclick="addToCart('Choc. Branco', 7)">Adicionar</button>
+</div>
+
+<div class="product">
+  <h3>Choc. Branco c/ Nutella</h3> <img src="0123.png" height="120px width 120px">
+  <p>Preço: R$ 7,00</p>
+  <button onclick="addToCart('Choc. Branco c/ Nutella', 7)">Adicionar</button>
+</div>
+
+<div class="product">
+  <h3>Ninho</h3>	<img src="0123.png" height="120px width 120px">
+  <p>Preço: R$ 7,00</p>
+  <button onclick="addToCart('Ninho', 7)">Adicionar</button>
+</div>
+
+<div class="product">
+  <h3>Ninho c/ Nutella</h3>	<img src="0123.png" height="120px width 120px">
+  <p>Preço: R$ 7,00</p>
+  <button onclick="addToCart('Ninho c/ Nutella', 7)">Adicionar</button>
+</div>
+
+<div class="product">
+  <h3>Doce de leite</h3>	<img src="0123.png" height="120px width 120px">
+  <p>Preço: R$ 7,00</p>
+  <button onclick="addToCart('Doce de leite', 7)">Adicionar</button>
+</div>
+
+<div class="product">
+  <h3>Prestigio</h3>	<img src="0123.png" height="120px width 120px">
+  <p>Preço: R$ 7,00</p>
+  <button onclick="addToCart('Prestigio', 7)">Adicionar</button>
+</div>
+
+<div class="product">
+  <h3>Capuccino</h3>	<img src="0123.png" height="120px width 120px">
+  <p>Preço: R$ 7,00</p>
+  <button onclick="addToCart('Capuccino', 7)">Adicionar</button>
+</div>
+
+<div class="product">
+  <h3>Brigadeiro</h3>	<img src="0123.png" height="120px width 120px">
+  <p>Preço: R$ 7,00</p>
+  <button onclick="addToCart('Brigadeiro', 7)">Adicionar</button>
+</div>
+
+<div class="product">
+  <h3>Nozes</h3>	<img src="0123.png" height="120px width 120px">
+  <p>Preço: R$ 7,00</p>
+  <button onclick="addToCart('Nozes', 7)">Adicionar</button>
+</div>
+
+<div class="product">
+  <h3>Gotas de Chocolate</h3>	<img src="0123.png" height="120px width 120px">
+  <p>Preço: R$ 7,00</p>
+  <button onclick="addToCart('Gotas de Chocolate', 7)">Adicionar</button>
+</div>
+
+<!-- CARRINHO -->
+<div class="cart">
+  <h2>Seu Carrinho</h2>
+  <ul id="cart-list"></ul>
+  <p><strong>Total:</strong> R$ <span id="cart-total">0,00</span></p>
+  <button onclick="checkout()">Finalizar Pedido pelo WhatsApp</button>
+</div>
+
+<script>
+  let cart = [];
+
+  function addToCart(name, price) {
+    const item = cart.find(i => i.name === name);
+    if (item) {
+      item.quantity++;
+    } else {
+      cart.push({ name, price, quantity: 1 });
+    }
+    renderCart();
+  }
+
+  function renderCart() {
+    const list = document.getElementById("cart-list");
+    const totalSpan = document.getElementById("cart-total");
+
+    list.innerHTML = "";
+    let total = 0;
+
+    cart.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = `${item.quantity}x ${item.name} — R$ ${(item.price * item.quantity).toFixed(2)}`;
+      list.appendChild(li);
+      total += item.price * item.quantity;
+    });
+
+    totalSpan.textContent = total.toFixed(2).replace(".", ",");
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert("Carrinho vazio!");
+      return;
+    }
+
+    let msg = "Olá! Quero fazer um pedido:%0A%0A";
+
+    cart.forEach(item => {
+      msg += `• ${item.quantity}x ${item.name} — R$ ${(item.price * item.quantity).toFixed(2)}%0A`;
+    });
+
+    const total = cart.reduce((t, i) => t + i.price * i.quantity, 0);
+
+    msg += `%0ATotal do pedido: R$ ${total.toFixed(2)}`;
+
+    const whatsapp = "5521976276453";
+    const url = `https://wa.me/${whatsapp}?text=${msg}`;
+
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
